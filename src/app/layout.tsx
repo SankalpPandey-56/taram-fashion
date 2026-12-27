@@ -40,13 +40,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${jakarta.variable} taram-root`}
     >
-      <body className="min-h-full flex flex-col bg-canvas text-ink">
+      <body className="taram-body">
         <MotionProvider>
           <StoreProvider>
             <Header />
-            <main className="flex-1 flex flex-col">
+            <main className="taram-main">
               <PageTransition>{children}</PageTransition>
             </main>
             <Footer />

@@ -18,7 +18,7 @@ export function ScrollProgressBar() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-terracotta/85"
+      className="taram-scroll-progress"
     />
   );
 }

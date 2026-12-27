@@ -442,7 +442,7 @@ export function PigmentStudio() {
                 onPointerUp={handlePointerUp}
                 onPointerCancel={handlePointerUp}
                 aria-label="Interactive linen canvas for testing Taram dye pigments"
-                className="block size-full touch-none cursor-crosshair"
+                className="taram-canvas-el"
               />
 
               {/* Animated Lacquered Wood & Brass Brush */}
@@ -450,8 +450,8 @@ export function PigmentStudio() {
                 ref={brushRef}
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute top-0 left-0 z-20 -ml-2 -mt-2 transition-opacity duration-200 will-change-transform",
-                  brushVisible ? "opacity-100" : "opacity-0"
+                  "taram-brush-layer",
+                  brushVisible && "taram-brush-layer--visible"
                 )}
               >
                 <svg
@@ -459,7 +459,7 @@ export function PigmentStudio() {
                   height="128"
                   viewBox="0 0 132 132"
                   fill="none"
-                  className="-translate-x-[14px] -translate-y-[110px] drop-shadow-[0_10px_10px_rgba(24,22,21,0.2)]"
+                  className="taram-brush-svg"
                 >
                   <path
                     d="M 10 116 C 14 102, 22 92, 32 86 L 44 98 C 36 108, 22 116, 10 116 Z"
@@ -510,7 +510,7 @@ export function PigmentStudio() {
                       )}
                     >
                       <span
-                        className="size-3.5 rounded-full border border-ink/15 shrink-0"
+                        className="taram-swatch-dot"
                         style={{ backgroundColor: pigment.hex }}
                       />
                       <span>{pigment.name.split(" ")[1]}</span>
@@ -519,18 +519,16 @@ export function PigmentStudio() {
                 })}
               </div>
 
-              <div className="flex items-center gap-2">
-                <div className="inline-flex rounded-xl border border-border bg-canvas p-0.5">
+              <div className="taram-toolbar-actions">
+                <div className="taram-size-toggle">
                   {(["fine", "broad"] as const).map((sz) => (
                     <button
                       key={sz}
                       type="button"
                       onClick={() => setBrushSize(sz)}
                       className={cn(
-                        "rounded-lg px-3 min-h-[36px] text-[13px] font-medium capitalize transition-colors",
-                        brushSize === sz
-                          ? "bg-ink text-surface"
-                          : "text-ink-secondary hover:text-ink"
+                        "taram-size-opt",
+                        brushSize === sz && "taram-size-opt--active"
                       )}
                     >
                       {sz}
@@ -543,14 +541,14 @@ export function PigmentStudio() {
                   onClick={() => runAtelierRibbon(false)}
                   className="taram-tool-btn"
                 >
-                  <RotateCcw className="size-3.5" /> Replay
+                  <RotateCcw className="taram-icon-sm" /> Replay
                 </button>
                 <button
                   type="button"
                   onClick={handleClear}
-                  className="taram-tool-btn text-ink-secondary"
+                  className="taram-tool-btn taram-tool-btn--muted"
                 >
-                  <Eraser className="size-3.5" /> Clear
+                  <Eraser className="taram-icon-sm" /> Clear
                 </button>
               </div>
             </div>
@@ -564,45 +562,33 @@ export function PigmentStudio() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.22 }}
-                className="space-y-5"
+                className="taram-pigment-body"
               >
-                <div className="flex items-center gap-3.5">
+                <div className="taram-pigment-head">
                   <span
-                    className="size-10 rounded-full border border-ink/15 shrink-0"
+                    className="taram-pigment-orb"
                     style={{ backgroundColor: activePigment.hex }}
                   />
                   <div>
-                    <h3 className="text-lg font-medium text-ink leading-snug">
-                      {activePigment.name}
-                    </h3>
-                    <p className="text-[13px] text-ink-muted">
-                      {activePigment.origin}
-                    </p>
+                    <h3 className="taram-pigment-name">{activePigment.name}</h3>
+                    <p className="taram-pigment-origin">{activePigment.origin}</p>
                   </div>
                 </div>
 
-                <div className="space-y-3 pt-1">
+                <div className="taram-pigment-list">
                   {matchingProducts.map((product) => (
                     <Link
                       key={product.id}
                       href={`/product/${product.slug}`}
-                      className="taram-pigment-product group"
+                      className="taram-pigment-product"
                     >
-                      <div className="w-16 h-20 rounded-lg overflow-hidden bg-studio shrink-0">
-                        <img
-                          src={product.images[0]}
-                          alt={product.name}
-                          className="size-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.04]"
-                        />
+                      <div className="taram-pigment-thumb">
+                        <img src={product.images[0]} alt={product.name} />
                       </div>
-                      <div className="min-w-0 flex-1">
-                        <p className="text-[13px] text-ink-muted truncate">
-                          {product.brand}
-                        </p>
-                        <p className="text-sm font-medium text-ink line-clamp-1 mt-0.5">
-                          {product.name}
-                        </p>
-                        <p className="text-sm font-semibold text-ink mt-1 tabular-price">
+                      <div className="taram-pigment-info">
+                        <p className="taram-pigment-brand">{product.brand}</p>
+                        <p className="taram-pigment-title">{product.name}</p>
+                        <p className="taram-pigment-price">
                           {formatINR(product.price)}
                         </p>
                       </div>
@@ -612,8 +598,8 @@ export function PigmentStudio() {
               </motion.div>
             </AnimatePresence>
 
-            <Link href={activePigment.shopHref} className="w-full">
-              <Button variant="primary" size="lg" className="w-full">
+            <Link href={activePigment.shopHref}>
+              <Button variant="primary" size="lg" className="taram-btn--full">
                 Shop {activePigment.name.split(" ")[1]} pieces
               </Button>
             </Link>

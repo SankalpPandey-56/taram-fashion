@@ -120,13 +120,13 @@ export function Header() {
       {/* Promotional Announcement Bar */}
       <div className="taram-announcement">
         <div className="taram-shell taram-announcement-inner">
-          <p className="hidden md:block text-surface/85">
+          <p className="taram-announcement-note">
             Free delivery across India on orders of ₹1,999 or more
           </p>
-          <div className="flex items-center gap-2.5 mx-auto md:mx-0 whitespace-nowrap">
-            <span className="text-surface/95">
-              <span className="sm:hidden">20% off first order</span>
-              <span className="hidden sm:inline">20% off first order over ₹2,499</span>
+          <div className="taram-announcement-offer">
+            <span>
+              <span className="taram-offer-mobile">20% off first order</span>
+              <span className="taram-offer-desktop">20% off first order over ₹2,499</span>
             </span>
             <button
               type="button"
@@ -136,20 +136,16 @@ export function Header() {
             >
               {copiedCode ? (
                 <>
-                  <Check className="size-3.5" /> Copied
+                  <Check className="taram-icon-sm" /> Copied
                 </>
               ) : (
                 "TARAM20"
               )}
             </button>
           </div>
-          <div className="hidden lg:flex items-center gap-5 text-surface/85">
-            <Link href="/shop?tag=new" className="hover:text-surface transition-colors">
-              New arrivals
-            </Link>
-            <Link href="/bag" className="hover:text-surface transition-colors">
-              Bag
-            </Link>
+          <div className="taram-announcement-links">
+            <Link href="/shop?tag=new">New arrivals</Link>
+            <Link href="/bag">Bag</Link>
           </div>
         </div>
       </div>
@@ -161,35 +157,29 @@ export function Header() {
       >
         <ScrollProgressBar />
         <div className="taram-shell taram-header-inner">
-          {/* Left: Mobile Trigger + Brand Wordmark */}
-          <div className="flex items-center gap-3">
+          <div className="taram-header-left">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="taram-icon-btn lg:hidden -ml-2"
+              className="taram-icon-btn taram-mobile-menu-btn"
               aria-label="Open navigation menu"
             >
-              <Menu className="size-5" />
+              <Menu className="taram-icon-lg" />
             </button>
 
-            <Link
-              href="/"
-              className="taram-brand-link"
-              aria-label="TARAM Home"
-            >
+            <Link href="/" className="taram-brand-link" aria-label="TARAM Home">
               <span className="taram-brand-mark" aria-hidden="true" />
               <span className="taram-wordmark">TARAM</span>
             </Link>
           </div>
 
-          {/* Center: Main Category Navigation */}
           <nav aria-label="Main Categories" className="taram-nav">
             {MAIN_NAV_CATEGORIES.map((cat) => {
               const isOpen = activeMega === cat.label;
               return (
                 <div
                   key={cat.label}
-                  className="h-full flex items-center"
+                  className="taram-nav-item"
                   onMouseEnter={() => handleMegaEnter(cat.label)}
                 >
                   <Link
@@ -200,7 +190,7 @@ export function Header() {
                     {isOpen && (
                       <motion.span
                         layoutId="nav-underline"
-                        className="absolute inset-x-3 -bottom-[21px] h-[2px] bg-terracotta"
+                        className="taram-nav-indicator"
                         transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                       />
                     )}
@@ -217,28 +207,25 @@ export function Header() {
             </Link>
           </nav>
 
-          {/* Right: Search + Wishlist + Bag */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5">
+          <div className="taram-header-actions">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               className="taram-search-trigger"
               aria-label="Search TARAM catalogue"
             >
-              <Search className="size-3.5 shrink-0 text-ink-secondary" />
-              <span className="truncate flex-1">Search styles, houses...</span>
-              <kbd className="hidden xl:inline-block rounded-full text-[11px] font-medium px-2 py-0.5 bg-surface border border-border text-ink-muted">
-                ⌘K
-              </kbd>
+              <Search className="taram-icon-sm" />
+              <span className="taram-search-label">Search styles, houses...</span>
+              <kbd className="taram-kbd">⌘K</kbd>
             </button>
 
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="taram-icon-btn md:hidden"
+              className="taram-icon-btn taram-mobile-search-btn"
               aria-label="Search"
             >
-              <Search className="size-[19px]" />
+              <Search className="taram-icon-md" />
             </button>
 
             <Link
@@ -246,9 +233,9 @@ export function Header() {
               className="taram-icon-btn"
               aria-label={`Wishlist (${wishlist.length} saved)`}
             >
-              <Heart className="size-[19px]" />
+              <Heart className="taram-icon-md" />
               {wishlist.length > 0 && (
-                <span className="taram-count-badge bg-terracotta">
+                <span className="taram-count-badge taram-count-badge--accent">
                   {wishlist.length}
                 </span>
               )}
@@ -260,9 +247,11 @@ export function Header() {
               className="taram-icon-btn"
               aria-label={`Shopping bag (${bagCount} items)`}
             >
-              <ShoppingBag className="size-[19px]" />
+              <ShoppingBag className="taram-icon-md" />
               {bagCount > 0 && (
-                <span className="taram-count-badge bg-ink">{bagCount}</span>
+                <span className="taram-count-badge taram-count-badge--ink">
+                  {bagCount}
+                </span>
               )}
             </button>
           </div>

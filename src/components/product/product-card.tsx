@@ -30,14 +30,14 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
 
   return (
     <article
-      className="taram-product-card group"
+      className="taram-product-card"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
       <div className="taram-product-media">
         <Link
           href={`/product/${product.slug}`}
-          className="block size-full"
+          className="taram-product-link"
           aria-label={`${product.brand} ${product.name}`}
         >
           <img
@@ -45,17 +45,15 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
             alt={`${product.brand} ${product.name}`}
             loading="lazy"
             className={cn(
-              "size-full object-cover object-top transition-all duration-500 ease-[var(--taram-ease-out)]",
-              hovered && secondaryImage
-                ? "opacity-0 scale-[1.03]"
-                : "opacity-100 group-hover:scale-[1.03]"
+              "taram-product-img",
+              hovered && secondaryImage && "taram-product-img--hidden"
             )}
           />
           {hovered && secondaryImage && (
             <img
               src={secondaryImage}
               alt={`${product.name} alternate view`}
-              className="absolute inset-0 size-full object-cover object-top scale-[1.03]"
+              className="taram-product-img-alt"
             />
           )}
         </Link>
@@ -65,10 +63,10 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
             className={cn(
               "taram-product-badge",
               product.badges[0] === "Handcrafted" || product.badges[0] === "Limited"
-                ? "bg-slate text-surface"
+                ? "taram-product-badge--slate"
                 : product.badges[0] === "New"
-                  ? "bg-surface/95 text-ink border border-border"
-                  : "bg-terracotta text-surface"
+                  ? "taram-product-badge--light"
+                  : "taram-product-badge--accent"
             )}
           >
             {product.badges[0]}
@@ -84,56 +82,49 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
           }}
           aria-label={wishlisted ? "Remove from wishlist" : "Save to wishlist"}
           aria-pressed={wishlisted}
-          className={cn("taram-wishlist-btn", wishlisted && "text-terracotta")}
+          className={cn("taram-wishlist-btn", wishlisted && "taram-wishlist-btn--active")}
         >
-          <Heart className={cn("size-4", wishlisted && "fill-current")} />
+          <Heart
+            className={cn("taram-heart-icon", wishlisted && "taram-heart-icon--filled")}
+          />
         </button>
 
         <div className="taram-rating-pill">
           <span>{product.rating.toFixed(1)}</span>
-          <Star className="size-3 fill-sage text-sage" />
-          <span className="text-ink-muted font-normal">| {product.reviewCount}</span>
+          <Star className="taram-rating-star" />
+          <span className="taram-rating-count">| {product.reviewCount}</span>
         </div>
 
-        <div
-          className={cn(
-            "taram-quick-bar",
-            hovered
-              ? "translate-y-0 opacity-100"
-              : "translate-y-2 opacity-0 pointer-events-none"
-          )}
-        >
+        <div className={cn("taram-quick-bar", hovered && "taram-quick-bar--open")}>
           <button
             type="button"
             onClick={() => setQuickViewProduct(product)}
-            className="h-10 inline-flex items-center justify-center gap-1.5 text-xs font-medium text-ink hover:bg-studio transition-colors border-r border-border"
+            className="taram-quick-btn"
           >
-            <Eye className="size-3.5" /> Quick view
+            <Eye className="taram-icon-sm" /> Quick view
           </button>
           <button
             type="button"
             onClick={() =>
               addToBag(product.id, defaultSize, product.colors[0]?.name ?? "Default", 1)
             }
-            className="h-10 inline-flex items-center justify-center gap-1.5 text-xs font-medium text-ink hover:bg-ink hover:text-surface transition-colors"
+            className="taram-quick-btn taram-quick-btn--add"
           >
-            <ShoppingBag className="size-3.5" /> Add
+            <ShoppingBag className="taram-icon-sm" /> Add
           </button>
         </div>
       </div>
 
-      <div className={cn("taram-product-meta", compact && "p-3")}>
-        <div className="flex items-center justify-between gap-2">
-          <p className="text-[13px] font-medium text-terracotta truncate">
-            {product.brand}
-          </p>
+      <div className={cn("taram-product-meta", compact && "taram-product-meta--compact")}>
+        <div className="taram-product-top">
+          <p className="taram-product-brand">{product.brand}</p>
           {product.colors.length > 1 && (
-            <div className="flex items-center gap-1 shrink-0" aria-label="Available colours">
+            <div className="taram-color-dots" aria-label="Available colours">
               {product.colors.slice(0, 3).map((c) => (
                 <span
                   key={c.name}
                   title={c.name}
-                  className="size-2.5 rounded-full border border-ink/20"
+                  className="taram-color-dot"
                   style={{ backgroundColor: c.hex }}
                 />
               ))}
@@ -141,31 +132,22 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
           )}
         </div>
 
-        <Link
-          href={`/product/${product.slug}`}
-          className="mt-1 text-sm font-medium text-ink leading-snug line-clamp-1 hover:text-terracotta transition-colors"
-        >
+        <Link href={`/product/${product.slug}`} className="taram-product-title">
           {product.name}
         </Link>
 
-        <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-price">
-          <span className="text-sm font-semibold text-ink">{formatINR(product.price)}</span>
+        <div className="taram-price-row">
+          <span className="taram-price-now">{formatINR(product.price)}</span>
           {product.mrp > product.price && (
             <>
-              <span className="text-[13px] line-through text-ink-muted">
-                {formatINR(product.mrp)}
-              </span>
-              <span className="text-[13px] font-medium text-terracotta">
-                {product.discountPercent}% off
-              </span>
+              <span className="taram-price-mrp">{formatINR(product.mrp)}</span>
+              <span className="taram-price-off">{product.discountPercent}% off</span>
             </>
           )}
         </div>
 
         {offerPrice && !compact && (
-          <p className="mt-1 text-[13px] text-sage tabular-price">
-            {formatINR(offerPrice)} with bag code
-          </p>
+          <p className="taram-offer-note">{formatINR(offerPrice)} with bag code</p>
         )}
       </div>
     </article>

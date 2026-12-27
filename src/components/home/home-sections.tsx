@@ -87,7 +87,7 @@ export function CollectionRows() {
                 <h3 className="taram-case-title">{item.title}</h3>
                 <p className="taram-case-summary">{item.summary}</p>
                 <p className="taram-case-meta">{item.meta}</p>
-                <div className="pt-2">
+                <div className="taram-case-action">
                   <Link href={item.href}>
                     <Button variant="outline" size="md">
                       {item.cta}
@@ -159,7 +159,7 @@ export function DepartmentShowcase() {
         ))}
       </div>
 
-      <div className="mt-12 flex justify-center">
+      <div className="taram-dept-footer">
         <Link href="/shop">
           <Button variant="outline" size="lg">
             Browse all 42 pieces
@@ -194,9 +194,9 @@ export function HouseDirectory() {
         <div className="taram-directory-grid">
           <Link
             href={`/shop?brand=${encodeURIComponent(selected.name)}`}
-            className="taram-directory-preview group"
+            className="taram-directory-preview"
           >
-            <div className="aspect-[4/5] relative overflow-hidden">
+            <div className="taram-preview-media">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={selected.id}
@@ -206,13 +206,13 @@ export function HouseDirectory() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.25 }}
-                  className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="taram-preview-img"
                 />
               </AnimatePresence>
             </div>
-            <div className="p-5 bg-canvas border-t border-border">
-              <p className="text-lg font-medium text-ink">{selected.name}</p>
-              <p className="text-sm text-ink-secondary mt-1">{selected.tagline}</p>
+            <div className="taram-preview-meta">
+              <p className="taram-preview-title">{selected.name}</p>
+              <p className="taram-preview-tagline">{selected.tagline}</p>
             </div>
           </Link>
 
@@ -234,17 +234,15 @@ export function HouseDirectory() {
                   <div>
                     <span
                       className={cn(
-                        "text-xl font-medium transition-colors",
-                        active ? "text-terracotta" : "text-ink"
+                        "taram-dir-name",
+                        active && "taram-dir-name--active"
                       )}
                     >
                       {house.name}
                     </span>
-                    <p className="text-sm text-ink-secondary mt-0.5">
-                      {house.specialty}
-                    </p>
+                    <p className="taram-dir-spec">{house.specialty}</p>
                   </div>
-                  <span className="text-sm text-ink-muted tabular-price shrink-0">
+                  <span className="taram-dir-count">
                     {count} {count === 1 ? "piece" : "pieces"}
                   </span>
                 </Link>
@@ -294,9 +292,9 @@ export function TermsAndDispatch() {
       </div>
 
       <div className="taram-terms-grid">
-        <div className="taram-surface-card space-y-6">
-          <h3 className="text-lg font-medium text-ink">Order and delivery terms</h3>
-          <dl className="space-y-3">
+        <div className="taram-surface-card">
+          <h3 className="taram-card-title">Order and delivery terms</h3>
+          <dl className="taram-receipt-list">
             {[
               { label: "Standard shipping", value: "Free over ₹1,999 (₹99 below)" },
               { label: "Priority air express", value: "₹149 across Indian metros" },
@@ -304,42 +302,37 @@ export function TermsAndDispatch() {
               { label: "Checkout status", value: "Frontend demo — no real charge" },
             ].map((row) => (
               <div key={row.label} className="taram-receipt-row">
-                <dt className="text-ink-secondary">{row.label}</dt>
-                <dd className="font-medium text-ink tabular-price">{row.value}</dd>
+                <dt className="taram-receipt-label">{row.label}</dt>
+                <dd className="taram-receipt-value">{row.value}</dd>
               </div>
             ))}
           </dl>
 
-          <div className="pt-2 space-y-3">
-            <p className="text-sm font-medium text-ink">Active bag codes</p>
-            <div className="divide-y divide-border border border-border rounded-xl overflow-hidden bg-canvas/60">
+          <div className="taram-codes-block">
+            <p className="taram-codes-label">Active bag codes</p>
+            <div className="taram-codes-list">
               {COUPONS.slice(0, 3).map((coupon) => {
                 const isCopied = copiedCode === coupon.code;
                 return (
-                  <div
-                    key={coupon.code}
-                    className="px-4 py-3 flex items-center justify-between gap-3 text-sm"
-                  >
-                    <div className="min-w-0">
-                      <span className="font-semibold text-ink mr-2">
-                        {coupon.code}
-                      </span>
-                      <span className="text-[13px] text-ink-muted tabular-price">
+                  <div key={coupon.code} className="taram-code-row">
+                    <div className="taram-code-info">
+                      <span className="taram-code-tag">{coupon.code}</span>
+                      <span className="taram-code-meta">
                         Min. {formatINR(coupon.minSpend)} · {coupon.title}
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleCopy(coupon.code)}
-                      className="taram-tool-btn shrink-0"
+                      className="taram-tool-btn"
                     >
                       {isCopied ? (
                         <>
-                          <Check className="size-3.5 text-sage" /> Copied
+                          <Check className="taram-icon-sm taram-check-sage" /> Copied
                         </>
                       ) : (
                         <>
-                          <Copy className="size-3.5" /> Copy
+                          <Copy className="taram-icon-sm" /> Copy
                         </>
                       )}
                     </button>
@@ -350,32 +343,29 @@ export function TermsAndDispatch() {
           </div>
         </div>
 
-        <div className="taram-surface-card space-y-5">
-          <h3 className="text-lg font-medium text-ink">Seasonal dispatch</h3>
-          <p className="taram-lead mt-0">
+        <div className="taram-surface-card">
+          <h3 className="taram-card-title">Seasonal dispatch</h3>
+          <p className="taram-hero-lead">
             One note per month when small-batch Chanderi weaves or footwear runs open.
             Subscribing reveals the ₹250 welcome code for orders over ₹1,199.
           </p>
 
           {submitted ? (
-            <div className="rounded-xl p-5 bg-sage-soft border border-sage/30 space-y-1">
-              <p className="text-sm font-semibold text-sage">
+            <div className="taram-dispatch-success">
+              <p className="taram-dispatch-success-title">
                 Email saved for seasonal previews.
               </p>
-              <p className="text-sm text-ink-secondary">
-                Enter <strong className="text-ink">WELCOME250</strong> in your bag for
-                ₹250 off orders of ₹1,199 or more.
+              <p className="taram-dispatch-success-note">
+                Enter <strong>WELCOME250</strong> in your bag for ₹250 off orders of
+                ₹1,199 or more.
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="space-y-3 pt-1">
-              <label
-                htmlFor="dispatch-email"
-                className="block text-sm font-medium text-ink"
-              >
+            <form onSubmit={handleSubmit} noValidate className="taram-dispatch-form">
+              <label htmlFor="dispatch-email" className="taram-dispatch-label">
                 Email address
               </label>
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="taram-dispatch-row">
                 <input
                   id="dispatch-email"
                   type="email"
@@ -383,14 +373,14 @@ export function TermsAndDispatch() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
                   aria-invalid={Boolean(error)}
-                  className="taram-input flex-1"
+                  className="taram-input"
                 />
-                <Button type="submit" variant="primary" size="lg" className="w-full sm:w-auto">
+                <Button type="submit" variant="primary" size="lg" className="taram-btn--full">
                   Join dispatch
                 </Button>
               </div>
               {error && (
-                <p role="alert" className="text-[13px] text-crimson">
+                <p role="alert" className="taram-field-error">
                   {error}
                 </p>
               )}

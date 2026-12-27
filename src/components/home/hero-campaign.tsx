@@ -59,17 +59,14 @@ export function HeroCampaign() {
       <div className="taram-hero-grid">
         <div className="taram-hero-copy">
           <h1 className="taram-hero-h1">
-            <span className="relative inline-block">
+            <span className="taram-hero-brand-wrap">
               Taram
-              <BrushUnderline
-                className="pointer-events-none absolute -bottom-1 left-0 w-full h-3.5 sm:h-4"
-                delay={0.25}
-              />
+              <BrushUnderline className="taram-hero-brush" delay={0.25} />
             </span>{" "}
             clothing, leather, and scent.
           </h1>
 
-          <p className="taram-lead mt-0">
+          <p className="taram-hero-lead">
             Forty-two garments, shoes, watches, bags, and botanical perfumes made with
             ten Indian workshops in linen, Chanderi silk, and vegetable-tanned leather.
             Free delivery across India over ₹1,999.
@@ -77,12 +74,12 @@ export function HeroCampaign() {
 
           <div className="taram-hero-actions">
             <Link href="/shop">
-              <Button variant="accent" size="lg" className="w-full sm:w-auto">
+              <Button variant="accent" size="lg" className="taram-btn--full">
                 Browse catalogue
               </Button>
             </Link>
             <Link href="/shop?tag=new">
-              <Button variant="outline" size="lg" className="w-full sm:w-auto">
+              <Button variant="outline" size="lg" className="taram-btn--full">
                 View new arrivals
               </Button>
             </Link>
@@ -95,14 +92,12 @@ export function HeroCampaign() {
               ref={photoRef}
               src="/images/campaigns/hero-main.jpg"
               alt="Models walking through a sandstone courtyard in Taram terracotta silk and oatmeal linen tailoring"
-              className="size-full object-cover object-center will-change-transform"
+              className="taram-hero-img"
             />
           </div>
           <figcaption className="taram-hero-caption">
             <span>Autumn–winter lookbook, photographed in Jaipur</span>
-            <span className="tabular-price text-ink-secondary">
-              ₹1,499 to ₹16,499
-            </span>
+            <span className="taram-hero-price">₹1,499 to ₹16,499</span>
           </figcaption>
         </figure>
       </div>

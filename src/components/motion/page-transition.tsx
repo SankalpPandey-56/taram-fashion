@@ -15,9 +15,9 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{
         duration: reduced ? 0.14 : 0.36,
-        ease: [0.22, 1, 0.36, 1],
+        ease: [0.16, 1, 0.3, 1],
       }}
-      className="flex-1 flex flex-col"
+      className="taram-page-stage"
     >
       {children}
     </motion.div>

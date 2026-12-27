@@ -3,41 +3,41 @@ import { ShieldCheck, RefreshCw, Truck, Sparkles } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="mt-auto">
+    <footer className="taram-footer-root">
       <div className="taram-assurance-band">
         <div className="taram-shell taram-assurance-grid">
-          <div className="flex items-start gap-3">
-            <ShieldCheck className="size-5 text-terracotta shrink-0 mt-0.5" />
+          <div className="taram-assurance-item">
+            <ShieldCheck className="taram-assurance-icon" />
             <div>
-              <p className="text-sm font-medium text-ink">Ten partner workshops</p>
-              <p className="text-[13px] text-ink-muted mt-0.5">
+              <p className="taram-assurance-title">Ten partner workshops</p>
+              <p className="taram-assurance-text">
                 Clothing, leather, horology, and fragrance sourced directly.
               </p>
             </div>
           </div>
-          <div className="flex items-start gap-3">
-            <Truck className="size-5 text-terracotta shrink-0 mt-0.5" />
+          <div className="taram-assurance-item">
+            <Truck className="taram-assurance-icon" />
             <div>
-              <p className="text-sm font-medium text-ink">Free shipping over ₹1,999</p>
-              <p className="text-[13px] text-ink-muted mt-0.5">
+              <p className="taram-assurance-title">Free shipping over ₹1,999</p>
+              <p className="taram-assurance-text">
                 Insured delivery across India; ₹99 standard below ₹1,999.
               </p>
             </div>
           </div>
-          <div className="flex items-start gap-3">
-            <RefreshCw className="size-5 text-terracotta shrink-0 mt-0.5" />
+          <div className="taram-assurance-item">
+            <RefreshCw className="taram-assurance-icon" />
             <div>
-              <p className="text-sm font-medium text-ink">14-day size exchange</p>
-              <p className="text-[13px] text-ink-muted mt-0.5">
+              <p className="taram-assurance-title">14-day size exchange</p>
+              <p className="taram-assurance-text">
                 Doorstep pickup on unused items with original tags.
               </p>
             </div>
           </div>
-          <div className="flex items-start gap-3">
-            <Sparkles className="size-5 text-terracotta shrink-0 mt-0.5" />
+          <div className="taram-assurance-item">
+            <Sparkles className="taram-assurance-icon" />
             <div>
-              <p className="text-sm font-medium text-ink">Reusable garment sleeves</p>
-              <p className="text-[13px] text-ink-muted mt-0.5">
+              <p className="taram-assurance-title">Reusable garment sleeves</p>
+              <p className="taram-assurance-text">
                 Packed in unbleached cotton bags and recycled board.
               </p>
             </div>
@@ -47,16 +47,16 @@ export function Footer() {
 
       <div className="taram-footer">
         <div className="taram-shell taram-footer-grid">
-          <div className="space-y-4">
+          <div className="taram-footer-brand">
             <div className="taram-brand-link">
               <span className="taram-brand-mark" aria-hidden="true" />
-              <span className="taram-wordmark text-surface">TARAM</span>
+              <span className="taram-wordmark taram-wordmark--inverse">TARAM</span>
             </div>
-            <p className="text-sm text-surface/80 leading-relaxed max-w-sm">
+            <p className="taram-footer-desc">
               Contemporary Indian clothing, footwear, leather goods, watches, and
               botanical extraits from ten partner houses.
             </p>
-            <div className="pt-1 text-[13px] text-surface/70 space-y-1">
+            <div className="taram-footer-contact">
               <p>Kala Ghoda, Fort, Mumbai 400001</p>
               <p>concierge@taram.in · Monday to Saturday, 9 AM to 8 PM IST</p>
             </div>
@@ -101,18 +101,15 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-surface/15">
-          <div className="taram-shell py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-surface/70">
+        <div className="taram-footer-bottom">
+          <div className="taram-shell taram-footer-bottom-inner">
             <p>
               &copy; {new Date().getFullYear()} TARAM Retail Pvt. Ltd. Frontend
               e-commerce demonstration — no real payments are processed.
             </p>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="taram-payment-list">
               {["UPI", "RuPay", "VISA", "Mastercard", "NetBanking", "COD"].map((m) => (
-                <span
-                  key={m}
-                  className="px-2.5 py-1 rounded-md border border-surface/20 text-xs font-medium text-surface/85"
-                >
+                <span key={m} className="taram-payment-chip">
                   {m}
                 </span>
               ))}
