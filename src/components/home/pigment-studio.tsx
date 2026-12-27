@@ -419,26 +419,22 @@ export function PigmentStudio() {
     <section
       ref={sectionRef}
       aria-labelledby="pigment-atelier-heading"
-      className="bg-surface border-y border-border py-20 sm:py-28 lg:py-36"
+      className="taram-band taram-band--surface"
     >
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
-        <div className="max-w-2xl space-y-4 mb-12">
-          <h2
-            id="pigment-atelier-heading"
-            className="font-editorial text-3xl sm:text-5xl font-normal text-ink leading-[1.08]"
-          >
+      <div className="taram-shell">
+        <div className="taram-section-head">
+          <h2 id="pigment-atelier-heading" className="taram-section-h2">
             Four house pigments, brushed on linen
           </h2>
-          <p className="text-base text-ink-secondary max-w-[58ch]">
+          <p className="taram-lead">
             Drag across the linen sheet to test the dye tones used across Taram garments,
             or pick a pigment to see pieces made in that colour.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Interactive Multi-Bristle Paint Canvas */}
-          <div className="lg:col-span-8 flex flex-col rounded-2xl overflow-hidden border border-border bg-canvas">
-            <div className="relative h-[320px] sm:h-[400px] w-full bg-canvas overflow-hidden select-none">
+        <div className="taram-studio-grid">
+          <div className="taram-canvas-panel">
+            <div className="taram-canvas-stage">
               <canvas
                 ref={canvasRef}
                 onPointerDown={handlePointerDown}
@@ -498,9 +494,8 @@ export function PigmentStudio() {
               </div>
             </div>
 
-            {/* Clean Sentence-Case Pigment Controls (>=44px tap targets) */}
-            <div className="px-4 sm:px-5 py-3.5 border-t border-border bg-surface flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2">
+            <div className="taram-canvas-toolbar">
+              <div className="taram-swatch-group">
                 {TARAM_PIGMENTS.map((pigment) => {
                   const selected = pigment.id === activePigment.id;
                   return (
@@ -510,10 +505,8 @@ export function PigmentStudio() {
                       onClick={() => setActivePigmentId(pigment.id)}
                       aria-pressed={selected}
                       className={cn(
-                        "inline-flex items-center gap-2 rounded-full pl-2.5 pr-4 min-h-[40px] text-[13px] font-medium border transition-colors",
-                        selected
-                          ? "border-ink bg-canvas text-ink"
-                          : "border-border bg-surface text-ink-secondary hover:border-border-strong"
+                        "taram-swatch-btn",
+                        selected && "taram-swatch-btn--active"
                       )}
                     >
                       <span
@@ -548,14 +541,14 @@ export function PigmentStudio() {
                 <button
                   type="button"
                   onClick={() => runAtelierRibbon(false)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface hover:border-ink px-3.5 min-h-[40px] text-[13px] font-medium text-ink transition-colors"
+                  className="taram-tool-btn"
                 >
                   <RotateCcw className="size-3.5" /> Replay
                 </button>
                 <button
                   type="button"
                   onClick={handleClear}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface hover:border-ink px-3.5 min-h-[40px] text-[13px] font-medium text-ink-secondary hover:text-ink transition-colors"
+                  className="taram-tool-btn text-ink-secondary"
                 >
                   <Eraser className="size-3.5" /> Clear
                 </button>
@@ -563,8 +556,7 @@ export function PigmentStudio() {
             </div>
           </div>
 
-          {/* Right Side: Selected Pigment + Matching Catalogue Pieces */}
-          <div className="lg:col-span-4 rounded-2xl border border-border bg-canvas p-6 flex flex-col justify-between gap-6">
+          <div className="taram-pigment-sidebar">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activePigment.id}
@@ -594,7 +586,7 @@ export function PigmentStudio() {
                     <Link
                       key={product.id}
                       href={`/product/${product.slug}`}
-                      className="group flex items-center gap-3.5 rounded-xl border border-border bg-surface p-3 hover:border-border-strong transition-colors"
+                      className="taram-pigment-product group"
                     >
                       <div className="w-16 h-20 rounded-lg overflow-hidden bg-studio shrink-0">
                         <img

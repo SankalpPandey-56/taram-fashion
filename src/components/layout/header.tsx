@@ -118,8 +118,8 @@ export function Header() {
   return (
     <>
       {/* Promotional Announcement Bar */}
-      <div className="bg-slate text-surface text-[13px]">
-        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10 h-10 flex items-center justify-between gap-4">
+      <div className="taram-announcement">
+        <div className="taram-shell taram-announcement-inner">
           <p className="hidden md:block text-surface/85">
             Free delivery across India on orders of ₹1,999 or more
           </p>
@@ -131,7 +131,7 @@ export function Header() {
             <button
               type="button"
               onClick={handleCopyPromo}
-              className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 rounded-full border border-surface/35 px-3 py-0.5 text-[13px] font-medium text-surface hover:bg-surface hover:text-slate transition-colors"
+              className="taram-promo-pill"
               aria-label="Copy coupon code TARAM20"
             >
               {copiedCode ? (
@@ -156,20 +156,17 @@ export function Header() {
 
       {/* Main Sticky Brand Header */}
       <header
-        className={cn(
-          "sticky top-0 z-40 bg-surface/95 backdrop-blur-md border-b border-border transition-shadow duration-200",
-          scrolled && "shadow-[var(--shadow-header)]"
-        )}
+        className={cn("taram-header", scrolled && "taram-header--scrolled")}
         onMouseLeave={handleMegaLeave}
       >
         <ScrollProgressBar />
-        <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10 h-16 lg:h-[72px] flex items-center justify-between gap-4">
+        <div className="taram-shell taram-header-inner">
           {/* Left: Mobile Trigger + Brand Wordmark */}
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden size-10 -ml-2 inline-flex items-center justify-center text-ink hover:bg-studio transition-colors"
+              className="taram-icon-btn lg:hidden -ml-2"
               aria-label="Open navigation menu"
             >
               <Menu className="size-5" />
@@ -177,24 +174,16 @@ export function Header() {
 
             <Link
               href="/"
-              className="group flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="taram-brand-link"
               aria-label="TARAM Home"
             >
-              <span
-                className="size-2.5 rotate-45 bg-terracotta transition-transform duration-300 group-hover:rotate-90"
-                aria-hidden="true"
-              />
-              <span className="font-editorial text-2xl sm:text-[28px] font-semibold tracking-[0.26em] text-ink leading-none">
-                TARAM
-              </span>
+              <span className="taram-brand-mark" aria-hidden="true" />
+              <span className="taram-wordmark">TARAM</span>
             </Link>
           </div>
 
           {/* Center: Main Category Navigation */}
-          <nav
-            aria-label="Main Categories"
-            className="hidden lg:flex items-center gap-1 xl:gap-2 h-full"
-          >
+          <nav aria-label="Main Categories" className="taram-nav">
             {MAIN_NAV_CATEGORIES.map((cat) => {
               const isOpen = activeMega === cat.label;
               return (
@@ -205,10 +194,7 @@ export function Header() {
                 >
                   <Link
                     href={cat.href}
-                    className={cn(
-                      "relative px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors",
-                      isOpen ? "text-terracotta" : "text-ink hover:text-terracotta"
-                    )}
+                    className={cn("taram-nav-link", isOpen && "taram-nav-link--active")}
                   >
                     {cat.label}
                     {isOpen && (
@@ -225,7 +211,7 @@ export function Header() {
             <Link
               href="/shop"
               onMouseEnter={() => setActiveMega(null)}
-              className="px-3 py-2 text-sm font-medium whitespace-nowrap text-terracotta hover:text-terracotta-dark transition-colors"
+              className="taram-nav-link taram-nav-link--active"
             >
               Catalogue
             </Link>
@@ -236,12 +222,12 @@ export function Header() {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="hidden md:flex items-center gap-2.5 h-10 w-52 xl:w-64 px-4 rounded-full bg-studio/80 border border-border text-ink-muted text-xs hover:border-ink/40 hover:bg-surface transition-all duration-200 text-left"
+              className="taram-search-trigger"
               aria-label="Search TARAM catalogue"
             >
               <Search className="size-3.5 shrink-0 text-ink-secondary" />
               <span className="truncate flex-1">Search styles, houses...</span>
-              <kbd className="hidden xl:inline-block rounded-full text-[10px] font-medium px-2 py-0.5 bg-surface border border-border text-ink-muted">
+              <kbd className="hidden xl:inline-block rounded-full text-[11px] font-medium px-2 py-0.5 bg-surface border border-border text-ink-muted">
                 ⌘K
               </kbd>
             </button>
@@ -249,7 +235,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="md:hidden size-10 rounded-full inline-flex items-center justify-center text-ink hover:bg-studio transition-colors"
+              className="taram-icon-btn md:hidden"
               aria-label="Search"
             >
               <Search className="size-[19px]" />
@@ -257,12 +243,12 @@ export function Header() {
 
             <Link
               href="/wishlist"
-              className="relative size-10 rounded-full inline-flex items-center justify-center text-ink hover:bg-studio transition-colors"
+              className="taram-icon-btn"
               aria-label={`Wishlist (${wishlist.length} saved)`}
             >
               <Heart className="size-[19px]" />
               {wishlist.length > 0 && (
-                <span className="absolute top-1.5 right-1 min-w-[16px] h-4 px-1 rounded-full bg-terracotta text-surface text-[10px] font-bold flex items-center justify-center tabular-price">
+                <span className="taram-count-badge bg-terracotta">
                   {wishlist.length}
                 </span>
               )}
@@ -271,14 +257,12 @@ export function Header() {
             <button
               type="button"
               onClick={() => setMiniBagOpen(true)}
-              className="relative size-10 rounded-full inline-flex items-center justify-center text-ink hover:bg-studio transition-colors"
+              className="taram-icon-btn"
               aria-label={`Shopping bag (${bagCount} items)`}
             >
               <ShoppingBag className="size-[19px]" />
               {bagCount > 0 && (
-                <span className="absolute top-1.5 right-1 min-w-[16px] h-4 px-1 rounded-full bg-ink text-surface text-[10px] font-bold flex items-center justify-center tabular-price">
-                  {bagCount}
-                </span>
+                <span className="taram-count-badge bg-ink">{bagCount}</span>
               )}
             </button>
           </div>

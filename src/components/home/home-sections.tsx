@@ -60,73 +60,44 @@ const DEPARTMENT_TABS = [
 
 export function CollectionRows() {
   return (
-    <section
-      aria-labelledby="collections-heading"
-      className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10 py-20 sm:py-28 lg:py-36"
-    >
-      <div className="max-w-2xl space-y-4 mb-14 lg:mb-16">
-        <h2
-          id="collections-heading"
-          className="font-editorial text-3xl sm:text-5xl font-normal text-ink leading-[1.08]"
-        >
+    <section aria-labelledby="collections-heading" className="taram-shell taram-band">
+      <div className="taram-section-head">
+        <h2 id="collections-heading" className="taram-section-h2">
           Three seasonal collections
         </h2>
-        <p className="text-base text-ink-secondary max-w-[56ch]">
+        <p className="taram-lead">
           Every piece is grouped by material rather than trend, so garments and
           accessories pair cleanly across wardrobes.
         </p>
       </div>
 
-      <div className="space-y-16 lg:space-y-24">
-        {COLLECTION_CASES.map((item, idx) => {
-          const reversed = idx % 2 === 1;
-          return (
-            <RevealFade key={item.id}>
-              <article className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                <Link
-                  href={item.href}
-                  className={cn(
-                    "group block lg:col-span-7 rounded-2xl overflow-hidden bg-studio border border-border",
-                    reversed && "lg:order-2"
-                  )}
-                >
-                  <div className="aspect-[16/10] overflow-hidden">
-                    <img
-                      src={item.image}
-                      alt={item.alt}
-                      loading="lazy"
-                      className="size-full object-cover object-top transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
-                    />
-                  </div>
-                </Link>
-
-                <div
-                  className={cn(
-                    "lg:col-span-5 space-y-4",
-                    reversed && "lg:order-1"
-                  )}
-                >
-                  <h3 className="font-editorial text-3xl sm:text-4xl font-normal text-ink leading-[1.12]">
-                    {item.title}
-                  </h3>
-                  <p className="text-base text-ink-secondary leading-[1.55] max-w-[44ch]">
-                    {item.summary}
-                  </p>
-                  <p className="text-sm font-medium text-ink tabular-price pt-1">
-                    {item.meta}
-                  </p>
-                  <div className="pt-2">
-                    <Link href={item.href}>
-                      <Button variant="outline" size="md">
-                        {item.cta}
-                      </Button>
-                    </Link>
-                  </div>
+      <div className="taram-cases">
+        {COLLECTION_CASES.map((item, idx) => (
+          <RevealFade key={item.id}>
+            <article
+              className={cn("taram-case-row", idx % 2 === 1 && "taram-case-row--reverse")}
+            >
+              <Link href={item.href} className="taram-case-media">
+                <div className="taram-case-media-frame">
+                  <img src={item.image} alt={item.alt} loading="lazy" />
                 </div>
-              </article>
-            </RevealFade>
-          );
-        })}
+              </Link>
+
+              <div className="taram-case-body">
+                <h3 className="taram-case-title">{item.title}</h3>
+                <p className="taram-case-summary">{item.summary}</p>
+                <p className="taram-case-meta">{item.meta}</p>
+                <div className="pt-2">
+                  <Link href={item.href}>
+                    <Button variant="outline" size="md">
+                      {item.cta}
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            </article>
+          </RevealFade>
+        ))}
       </div>
     </section>
   );
@@ -147,17 +118,14 @@ export function DepartmentShowcase() {
   return (
     <section
       aria-labelledby="department-showcase-heading"
-      className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10 py-20 sm:py-28 lg:py-36"
+      className="taram-shell taram-band"
     >
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-        <div className="space-y-3">
-          <h2
-            id="department-showcase-heading"
-            className="font-editorial text-3xl sm:text-5xl font-normal text-ink leading-[1.08]"
-          >
+      <div className="taram-dept-head">
+        <div>
+          <h2 id="department-showcase-heading" className="taram-section-h2">
             Explore pieces by department
           </h2>
-          <p className="text-base text-ink-secondary">
+          <p className="taram-lead">
             Switch departments to preview pricing, sizes, and member savings.
           </p>
         </div>
@@ -165,7 +133,7 @@ export function DepartmentShowcase() {
         <div
           role="tablist"
           aria-label="Filter showcase by department"
-          className="flex flex-wrap items-center gap-2"
+          className="taram-dept-tabs"
         >
           {DEPARTMENT_TABS.map((tab) => {
             const active = activeTab === tab.id;
@@ -176,12 +144,7 @@ export function DepartmentShowcase() {
                 type="button"
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
-                className={cn(
-                  "min-h-[40px] px-4 rounded-xl text-sm font-medium border transition-colors",
-                  active
-                    ? "bg-ink text-surface border-ink"
-                    : "bg-surface text-ink-secondary border-border hover:border-border-strong hover:text-ink"
-                )}
+                className={cn("taram-tab-btn", active && "taram-tab-btn--active")}
               >
                 {tab.label}
               </button>
@@ -190,7 +153,7 @@ export function DepartmentShowcase() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div className="taram-product-grid">
         {items.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
@@ -215,52 +178,45 @@ export function HouseDirectory() {
   return (
     <section
       aria-labelledby="houses-heading"
-      className="bg-surface border-y border-border py-20 sm:py-28 lg:py-36"
+      className="taram-band taram-band--surface"
     >
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
-        <div className="max-w-2xl space-y-4 mb-12">
-          <h2
-            id="houses-heading"
-            className="font-editorial text-3xl sm:text-5xl font-normal text-ink leading-[1.08]"
-          >
+      <div className="taram-shell">
+        <div className="taram-section-head">
+          <h2 id="houses-heading" className="taram-section-h2">
             Eight houses in the directory
           </h2>
-          <p className="text-base text-ink-secondary max-w-[56ch]">
+          <p className="taram-lead">
             Each workshop focuses on one craft—from Banarasi handlooms to
             sapphire-glass chronographs—so quality stays consistent across categories.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Desktop Single Calm Preview Plate */}
-          <div className="hidden lg:block lg:col-span-5 sticky top-24">
-            <Link
-              href={`/shop?brand=${encodeURIComponent(selected.name)}`}
-              className="group block rounded-2xl overflow-hidden border border-border bg-studio"
-            >
-              <div className="aspect-[4/5] relative overflow-hidden">
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={selected.id}
-                    src={selected.image}
-                    alt={selected.name}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </AnimatePresence>
-              </div>
-              <div className="p-5 bg-canvas border-t border-border">
-                <p className="text-lg font-medium text-ink">{selected.name}</p>
-                <p className="text-sm text-ink-secondary mt-1">{selected.tagline}</p>
-              </div>
-            </Link>
-          </div>
+        <div className="taram-directory-grid">
+          <Link
+            href={`/shop?brand=${encodeURIComponent(selected.name)}`}
+            className="taram-directory-preview group"
+          >
+            <div className="aspect-[4/5] relative overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={selected.id}
+                  src={selected.image}
+                  alt={selected.name}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                  className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </AnimatePresence>
+            </div>
+            <div className="p-5 bg-canvas border-t border-border">
+              <p className="text-lg font-medium text-ink">{selected.name}</p>
+              <p className="text-sm text-ink-secondary mt-1">{selected.tagline}</p>
+            </div>
+          </Link>
 
-          {/* Typographic Index Rows */}
-          <div className="lg:col-span-7 divide-y divide-border border-y border-border">
+          <div className="taram-directory-list">
             {BRAND_HOUSES.map((house) => {
               const active = house.id === selected.id;
               const count = PRODUCTS.filter((p) => p.brand === house.name).length;
@@ -271,8 +227,8 @@ export function HouseDirectory() {
                   onMouseEnter={() => setSelectedId(house.id)}
                   onFocus={() => setSelectedId(house.id)}
                   className={cn(
-                    "py-5 px-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-colors rounded-lg",
-                    active ? "bg-canvas" : "hover:bg-canvas/60"
+                    "taram-directory-row",
+                    active && "taram-directory-row--active"
                   )}
                 >
                   <div>
@@ -326,38 +282,28 @@ export function TermsAndDispatch() {
   };
 
   return (
-    <section
-      aria-labelledby="terms-heading"
-      className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10 py-20 sm:py-28 lg:py-32"
-    >
-      <div className="max-w-2xl space-y-4 mb-12">
-        <h2
-          id="terms-heading"
-          className="font-editorial text-3xl sm:text-5xl font-normal text-ink leading-[1.08]"
-        >
+    <section aria-labelledby="terms-heading" className="taram-shell taram-band">
+      <div className="taram-section-head">
+        <h2 id="terms-heading" className="taram-section-h2">
           Shipping, codes, and seasonal notes
         </h2>
-        <p className="text-base text-ink-secondary">
+        <p className="taram-lead">
           Clear terms beside every order, with demo checkout saved locally in your
           browser.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left: Itemized Order Terms Receipt */}
-        <div className="lg:col-span-6 rounded-2xl border border-border bg-surface p-6 sm:p-8 space-y-6">
+      <div className="taram-terms-grid">
+        <div className="taram-surface-card space-y-6">
           <h3 className="text-lg font-medium text-ink">Order and delivery terms</h3>
-          <dl className="space-y-4 text-sm">
+          <dl className="space-y-3">
             {[
               { label: "Standard shipping", value: "Free over ₹1,999 (₹99 below)" },
               { label: "Priority air express", value: "₹149 across Indian metros" },
               { label: "Returns and size exchange", value: "14 days with original tags" },
               { label: "Checkout status", value: "Frontend demo — no real charge" },
             ].map((row) => (
-              <div
-                key={row.label}
-                className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 pb-3 border-b border-border last:border-0 last:pb-0"
-              >
+              <div key={row.label} className="taram-receipt-row">
                 <dt className="text-ink-secondary">{row.label}</dt>
                 <dd className="font-medium text-ink tabular-price">{row.value}</dd>
               </div>
@@ -385,7 +331,7 @@ export function TermsAndDispatch() {
                     <button
                       type="button"
                       onClick={() => handleCopy(coupon.code)}
-                      className="shrink-0 inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-lg border border-border bg-surface hover:border-ink text-[13px] font-medium text-ink transition-colors"
+                      className="taram-tool-btn shrink-0"
                     >
                       {isCopied ? (
                         <>
@@ -404,10 +350,9 @@ export function TermsAndDispatch() {
           </div>
         </div>
 
-        {/* Right: Quiet Neutral Dispatch Card */}
-        <div className="lg:col-span-6 rounded-2xl border border-border bg-surface p-6 sm:p-8 space-y-5">
+        <div className="taram-surface-card space-y-5">
           <h3 className="text-lg font-medium text-ink">Seasonal dispatch</h3>
-          <p className="text-base text-ink-secondary leading-[1.55] max-w-[46ch]">
+          <p className="taram-lead mt-0">
             One note per month when small-batch Chanderi weaves or footwear runs open.
             Subscribing reveals the ₹250 welcome code for orders over ₹1,199.
           </p>
@@ -438,7 +383,7 @@ export function TermsAndDispatch() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
                   aria-invalid={Boolean(error)}
-                  className="flex-1 h-12 rounded-xl px-4 bg-canvas border border-border text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-ink transition-colors"
+                  className="taram-input flex-1"
                 />
                 <Button type="submit" variant="primary" size="lg" className="w-full sm:w-auto">
                   Join dispatch

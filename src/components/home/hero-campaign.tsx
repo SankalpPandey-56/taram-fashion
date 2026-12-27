@@ -28,7 +28,6 @@ export function HeroCampaign() {
       (context) => {
         if (!context.conditions?.desktopMotion) return;
 
-        // Calm, restrained subtle scroll depth inside the hero frame
         gsap.fromTo(
           photo,
           { scale: 1.06, yPercent: -2 },
@@ -55,12 +54,11 @@ export function HeroCampaign() {
     <section
       ref={sectionRef}
       aria-label="Taram introduction"
-      className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10 pt-10 pb-20 sm:pt-14 sm:pb-28 lg:pt-16 lg:pb-32"
+      className="taram-shell taram-hero"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        {/* Left: 3-second plain opening (name subject + one concrete fact + clear action) */}
-        <div className="lg:col-span-5 space-y-6">
-          <h1 className="font-editorial text-[42px] sm:text-[56px] lg:text-[74px] font-normal text-ink leading-[1.02] tracking-[-0.02em]">
+      <div className="taram-hero-grid">
+        <div className="taram-hero-copy">
+          <h1 className="taram-hero-h1">
             <span className="relative inline-block">
               Taram
               <BrushUnderline
@@ -71,19 +69,19 @@ export function HeroCampaign() {
             clothing, leather, and scent.
           </h1>
 
-          <p className="text-base sm:text-[17px] text-ink-secondary leading-[1.55] max-w-[46ch]">
+          <p className="taram-lead mt-0">
             Forty-two garments, shoes, watches, bags, and botanical perfumes made with
             ten Indian workshops in linen, Chanderi silk, and vegetable-tanned leather.
             Free delivery across India over ₹1,999.
           </p>
 
-          <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <Link href="/shop" className="w-full sm:w-auto">
+          <div className="taram-hero-actions">
+            <Link href="/shop">
               <Button variant="accent" size="lg" className="w-full sm:w-auto">
                 Browse catalogue
               </Button>
             </Link>
-            <Link href="/shop?tag=new" className="w-full sm:w-auto">
+            <Link href="/shop?tag=new">
               <Button variant="outline" size="lg" className="w-full sm:w-auto">
                 View new arrivals
               </Button>
@@ -91,25 +89,22 @@ export function HeroCampaign() {
           </div>
         </div>
 
-        {/* Right: Single dominant editorial photograph in consistent soft frame */}
-        <div className="lg:col-span-7">
-          <figure className="rounded-2xl overflow-hidden bg-studio border border-border">
-            <div className="aspect-[16/11] sm:aspect-[16/10] overflow-hidden">
-              <img
-                ref={photoRef}
-                src="/images/campaigns/hero-main.jpg"
-                alt="Models walking through a sandstone courtyard in Taram terracotta silk and oatmeal linen tailoring"
-                className="size-full object-cover object-center will-change-transform"
-              />
-            </div>
-            <figcaption className="px-5 py-3.5 bg-surface border-t border-border flex flex-wrap items-center justify-between gap-2 text-[13px] text-ink-muted">
-              <span>Autumn–winter lookbook, photographed in Jaipur</span>
-              <span className="tabular-price text-ink-secondary">
-                ₹1,499 to ₹16,499
-              </span>
-            </figcaption>
-          </figure>
-        </div>
+        <figure className="taram-hero-figure">
+          <div className="taram-hero-media">
+            <img
+              ref={photoRef}
+              src="/images/campaigns/hero-main.jpg"
+              alt="Models walking through a sandstone courtyard in Taram terracotta silk and oatmeal linen tailoring"
+              className="size-full object-cover object-center will-change-transform"
+            />
+          </div>
+          <figcaption className="taram-hero-caption">
+            <span>Autumn–winter lookbook, photographed in Jaipur</span>
+            <span className="tabular-price text-ink-secondary">
+              ₹1,499 to ₹16,499
+            </span>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );
