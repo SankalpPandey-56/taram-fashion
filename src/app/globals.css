@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Typography */
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* 90–95% Neutral Ground + Warm Espresso Ink + One Terracotta Accent */
+  --color-canvas: oklch(0.982 0.005 78);
+  --color-surface: oklch(1 0 0);
+  --color-studio: oklch(0.953 0.006 72);
+  --color-studio-deep: oklch(0.922 0.008 70);
+
+  --color-ink: oklch(0.195 0.006 55);
+  --color-ink-secondary: oklch(0.36 0.007 58);
+  --color-ink-muted: oklch(0.455 0.008 60);
+
+  --color-slate: oklch(0.285 0.032 242);
+  --color-slate-deep: oklch(0.22 0.028 242);
+  --color-slate-light: oklch(0.945 0.01 242);
+
+  --color-terracotta: oklch(0.49 0.105 42);
+  --color-terracotta-dark: oklch(0.41 0.098 40);
+  --color-terracotta-soft: oklch(0.955 0.02 45);
+
+  --color-ochre: oklch(0.54 0.095 75);
+  --color-ochre-soft: oklch(0.96 0.02 80);
+
+  --color-sage: oklch(0.45 0.085 156);
+  --color-sage-soft: oklch(0.945 0.025 156);
+
+  --color-crimson: oklch(0.51 0.175 24);
+  --color-crimson-soft: oklch(0.955 0.025 24);
+
+  --color-border: oklch(0.892 0.007 72);
+  --color-border-strong: oklch(0.775 0.009 70);
+
+  /* Semantic Aliases */
+  --color-background: var(--color-canvas);
+  --color-foreground: var(--color-ink);
+  --color-primary: var(--color-ink);
+  --color-primary-foreground: var(--color-surface);
+  --color-accent: var(--color-terracotta);
+  --color-accent-foreground: var(--color-surface);
+  --color-ring: var(--color-terracotta);
+
+  /* Consistent Soft Radii */
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-frame: 16px;
+
+  /* Motion Curves (Restrained Exponential Ease-Out) */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Quiet Offset Shadows (Modals & Sticky Chrome Only) */
+  --shadow-header: 0 4px 18px -12px rgb(24 22 21 / 0.1);
+  --shadow-popover: 0 20px 44px -18px rgb(24 22 21 / 0.16);
+  --shadow-drawer: -12px 0 36px -12px rgb(24 22 21 / 0.2);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+
+  button,
+  a,
+  select,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-price {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Restrained color/border response on hover (no card lifting or glow halos) */
+.taram-card-elevate {
+  transition:
+    border-color 220ms var(--ease-out-expo),
+    background-color 220ms var(--ease-out-expo);
+}
+
+/* Clean custom scrollbars for horizontal fashion rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Tiered Reduced Motion (WCAG 2.3.3 / C39) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .taram-motion-tier1 {
+    transform: none !important;
+    transition: opacity 150ms ease !important;
+  }
+}
